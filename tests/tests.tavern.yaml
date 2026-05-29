@@ -1,0 +1,23 @@
+test_name: Validar API de produtos
+
+stages:
+  - name: Buscar produtos
+
+    request:
+      url: http://localhost:5000/produtos
+      method: GET
+
+    response:
+      status_code: 200
+
+      json:
+        produtos:
+          - id: !anyint
+            nome: !anystr
+            estoque: !anyint
+            preco: !anyfloat
+
+          - id: !anyint
+            nome: !anystr
+            estoque: !anyint
+            preco: !anyfloat

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title>GeekStore</title>
+</head>
+
+<body>
+
+    <h1>GeekStore</h1>
+
+    <input type="number" id="produto" placeholder="ID do Produto">
+
+    <button id="comprar">
+        Comprar
+    </button>
+
+    <p id="mensagem"></p>
+
+    <script>
+
+        document
+            .getElementById("comprar")
+            .addEventListener("click", async () => {
+
+                const produtoId =
+                    document.getElementById("produto").value
+
+                const resposta = await fetch("/comprar", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        produto_id: produtoId
+                    })
+                })
+
+                const dados = await resposta.json()
+
+                document.getElementById("mensagem").innerText =
+                    dados.mensagem || dados.erro
+            })
+
+    </script>
+
+</body>
+
+</html>
